@@ -1,3 +1,4 @@
+const title = document.getElementById("title");
 const file = document.getElementById("file"); // file uploader
 const audio = document.getElementById("audio"); // play audio through here
 const canvas = document.getElementById("canvas"); // visualize here
@@ -13,9 +14,17 @@ let lastLayerTime = 0;
 const colors = ["#fd00ff", "#f163f2", "#f381f4", "#feb0ff", "#db7ef2", "#c638e9", "#e12cfc"];
 let colorIndex = 0;
 
-const speed = 0.15;
-const interval = 80;
+const speed = 0.10;
+const interval = 40;
 
+
+audio.addEventListener("play", () => {
+    title.style.display = "none";
+});
+
+audio.addEventListener("pause", () => {
+    title.style.display = "";
+});
 
 file.onchange = () => {
     if (!file.files.length) return;
@@ -64,8 +73,7 @@ function draw() {
     }
 
 
-    while (layers.length > 1 &&
-           (now - layers[1].time) * speed > canvas.height) {
+    while (layers.length > 1 && (now - layers[1].time) * speed > canvas.height) {
         layers.shift();
     }
 
